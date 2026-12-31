@@ -79,6 +79,20 @@
           <article>
             <div class="row">
               <h2>Transactions</h2>
+              <button type="button" id="clearFilters">Clear filters</button>
+            </div>
+            <div class="filters">
+              <input
+                id="search"
+                type="search"
+                placeholder="Search descriptions"
+                aria-label="Search descriptions"
+              />
+              <select id="typeFilter" aria-label="Filter by type">
+                <option value="">All types</option>
+                <option>Income</option>
+                <option>Expense</option>
+              </select>
               <select id="filter" aria-label="Filter by category">
                 <option value="">All categories</option>
               </select>

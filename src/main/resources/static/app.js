@@ -149,11 +149,22 @@ function drawChart(groups, total) {
     ? Object.keys(groups).length + " types"
     : "No expenses";
 }
+function resetFilters() {
+  $("search").value = "";
+  $("typeFilter").value = "";
+  $("filter").value = "";
+}
 function renderRows() {
+  if (!ledger) return;
+  const query = $("search").value.trim().toLowerCase();
+  const type = $("typeFilter").value;
+  const category = $("filter").value;
   const rows = $("rows");
   rows.replaceChildren();
   for (const item of ledger.entries) {
-    if ($("filter").value && $("filter").value !== item.category) continue;
+    if (category && category !== item.category) continue;
+    if (type && item.income !== (type === "Income")) continue;
+    if (query && !item.title.toLowerCase().includes(query)) continue;
     const row = document.createElement("button");
     row.className = "item";
     row.innerHTML =
@@ -191,7 +202,13 @@ function openEditor(item = {}, budget = false) {
   $("modal").showModal();
 }
 $("month").onchange = refresh;
+$("search").oninput = renderRows;
+$("typeFilter").onchange = renderRows;
 $("filter").onchange = renderRows;
+$("clearFilters").onclick = () => {
+  resetFilters();
+  renderRows();
+};
 $("add").onclick = () => openEditor();
 $("limit").onclick = () => openEditor({}, true);
 $("close").onclick = () => $("modal").close();
@@ -215,7 +232,7 @@ editor.onsubmit = async (event) => {
       data,
     );
     $("month").value = data.booked.slice(0, 7);
-    $("filter").value = "";
+    resetFilters();
   }
   $("modal").close();
   refresh();
