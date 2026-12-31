@@ -10,7 +10,7 @@ Create a new account with a unique test username and password. If Render display
 
 ![Monthly dashboard with sample data](docs/dashboard.png)
 
-[Sign-in screen](docs/login.png) · [Mobile layout](docs/mobile.png)
+[Sign-in screen](docs/login.png) · [Mobile layout with active transaction filters](docs/mobile.png)
 
 ## Cloud deployment
 
@@ -36,7 +36,7 @@ On Windows use `mvnw.cmd clean package` in Command Prompt. On macOS, `./Start.co
 1. Choose **Create an account**. Use 3–32 letters, digits or underscores and a password of at least eight characters.
 2. Select a month and set a budget of 1,000 PLN. A zero budget turns off tracking.
 3. Add 3,000 PLN of salary as income and a 250 PLN food expense. Check that the balance is 2,750 PLN and 750 PLN remains in the budget.
-4. Filter by Food. The list narrows while the totals and chart reflect the whole month. Select an entry to edit or delete it.
+4. In **Transactions**, search for part of a description and choose a type and category. Only entries matching all active filters appear. Search ignores case and surrounding spaces. **Clear filters** restores the full list for the selected month. The balance, budget and chart always cover the entire month. Select an entry to edit or delete it.
 5. Restart from the same directory and sign back in to verify persistence. A second account should have an empty ledger.
 
 ## Architecture
@@ -95,6 +95,6 @@ Run `./mvnw test` for [integration tests](src/test/java/finance/FinanceFlowTest.
 | Student | Contribution status |
 | --- | --- |
 | Dmitrii Chkhartyshvili | Initial project setup and AI-assisted implementation through the course account. Responsible for reviewing the Java API and database tests. |
-| Daniil Krylou | Proposed work: extend transaction filtering and verify the mobile layout. Contribution pending a separate pull request. |
+| Daniil Krylou | Added description search, transaction type filtering and a reset for all three filters with Codex assistance. Extended Chrome tests for combined filters, monthly totals and the 390 px layout. Updated screenshots and documentation. |
 
 The initial implementation was prepared with OpenAI Codex. Individual contributions should be verified against commits and pull requests before submission.
